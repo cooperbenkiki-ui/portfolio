@@ -233,7 +233,7 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-gray-200 bg-white py-8 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-end gap-4 text-xs text-gray-400 font-mono">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-end gap-4 text-xs text-gray-500 font-sans font-medium tracking-wider">
             <div class="flex items-center space-x-6">
                 <a href="https://ccsu.joinhandshake.com/profiles/82qc6r" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">HANDSHAKE</a>
                 <a href="https://www.linkedin.com/in/cooper-ben-kiki-889529405/" target="_blank" rel="noopener noreferrer" class="hover:text-black transition-colors">LINKEDIN</a>
@@ -266,7 +266,7 @@
             
             <!-- Focused Image Container -->
             <div class="relative max-h-[75vh] max-w-full overflow-hidden rounded-lg shadow-2xl flex items-center justify-center">
-                <img id="lightbox-img" src="" alt="Expanded View" class="max-h-[75vh] w-auto max-w-full object-contain select-none transition-transform duration-300">
+                <img id="lightbox-img" src="" alt="Expanded View" onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/f8fafc?text=' + encodeURIComponent(document.getElementById('lightbox-title').innerText);" class="max-h-[75vh] w-auto max-w-full object-contain select-none transition-transform duration-300">
             </div>
 
             <!-- Image Title & Spec Bar (Descriptions Removed) -->
@@ -305,7 +305,7 @@
                 src: `City.png`,
                 specs: `Poster & Travel Print`
             },
-      {
+            {
                 id: 3,
                 title: `Herb Lubalin Booklet Cover`,
                 width: 646,
@@ -323,11 +323,11 @@
             },
             {
                 id: 5,
-                title: `Lene Print Logo`,
-                width: 960,
+                title: `Dog Food Packaging`,
+                width: 768,
                 height: 1000,
-                src: `Lene.png`,
-                specs: `Logo & Iconography`
+                src: `Dogs.png`,
+                specs: `Packaging & Product Design`
             },
             {
                 id: 6,
@@ -353,7 +353,7 @@
                 src: `Smak.png`,
                 specs: `Brand Identity & Custom Lettering`
             },
-             {
+            {
                 id: 9,
                 title: `Smak Packaging Mockup`,
                 width: 1024,
@@ -361,7 +361,7 @@
                 src: `Bag.png`,
                 specs: `Packaging & Brand Identity`
             },
-                   {
+            {
                 id: 10,
                 title: `Save the Elephants Infographic`,
                 width: 667,
@@ -384,14 +384,6 @@
                 height: 1000,
                 src: `Book.png`,
                 specs: `Book Cover & Editorial Design`
-            },
-            {
-                id: 13,
-                title: `Munchy Time Dog Food Packaging`,
-                width: 550,
-                height: 1000,
-                src: `Dog.png`,
-                specs: `Packaging & Product Design`
             },
             {
                 id: 14,
@@ -560,10 +552,10 @@
             img.style.transform = 'scale(0.96)';
             
             setTimeout(() => {
-                img.src = item.src;
                 document.getElementById('lightbox-title').innerText = item.title;
                 document.getElementById('lightbox-specs').innerText = item.specs;
                 document.getElementById('lightbox-counter').innerText = `${currentLightboxIndex + 1} / ${galleryItems.length}`;
+                img.src = item.src;
                 img.style.transform = 'scale(1)';
             }, 100);
         }
